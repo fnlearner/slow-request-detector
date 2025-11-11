@@ -1,0 +1,32 @@
+{
+    "extensionName": {
+        "message": "Slow Request Detector"
+    },
+    "extensionDescription": {
+        "message": "Detect and list slow network requests in DevTools."
+    },
+    "panelTitle": {
+        "message": "Slow Request Analysis"
+    },
+    "noSlowRequests": {
+        "message": "No slow requests yet..."
+    },
+    "thresholdLabel": {
+        "message": "Threshold"
+    },
+    "urlLabel": {
+        "message": "URL"
+    },
+    "methodLabel": {
+        "message": "Method"
+    },
+    "statusLabel": {
+        "message": "Status"
+    },
+    "durationLabel": {
+        "message": "Duration"
+    },
+    "timeLabel": {
+        "message": "Time"
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "extensionName": {
+        "message": "慢请求检测器"
+    },
+    "extensionDescription": {
+        "message": "检测并列出耗时较长的网络请求。"
+    },
+    "panelTitle": {
+        "message": "慢请求分析"
+    },
+    "noSlowRequests": {
+        "message": "暂无慢请求..."
+    },
+    "thresholdLabel": {
+        "message": "阈值"
+    },
+    "urlLabel": {
+        "message": "URL"
+    },
+    "methodLabel": {
+        "message": "方法"
+    },
+    "statusLabel": {
+        "message": "状态"
+    },
+    "durationLabel": {
+        "message": "总耗时"
+    },
+    "timeLabel": {
+        "message": "时间"
+    }
+}

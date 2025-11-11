@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>SRD 调试面板</title>
+    <style>
+        body {
+            font-family: monospace;
+            padding: 10px;
+            background: #10141a;
+            color: #e2e8f0;
+        }
+
+        h1 {
+            font-size: 16px;
+            margin: 0 0 10px;
+        }
+
+        #log {
+            border: 1px solid #334155;
+            background: #1e293b;
+            padding: 8px;
+            height: 300px;
+            overflow: auto;
+        }
+
+        .item {
+            border-bottom: 1px solid #334155;
+            padding: 4px 0;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>SRD 调试面板 (用于确认 DevTools 上下文是否运行)</h1>
+    <div id="log"></div>
+    <script>
+        const logDiv = document.getElementById('log');
+        window.appendLog = function (text) {
+            const div = document.createElement('div');
+            div.className = 'item';
+            div.textContent = `[${new Date().toLocaleTimeString()}] ${text}`;
+            logDiv.appendChild(div);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        };
+        appendLog('调试面板脚本已加载');
+    </script>
+</body>
+
+</html>

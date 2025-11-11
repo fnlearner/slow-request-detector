@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试慢请求检测器</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #log {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .log-item {
+            padding: 5px 0;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>慢请求检测器测试页面</h1>
+    <p>点击下面的按钮来模拟慢请求（使用 httpbin.org 的延迟 API）：</p>
+
+    <button onclick="testSlowRequest(1)">发送 1 秒延迟请求</button>
+    <button onclick="testSlowRequest(2)">发送 2 秒延迟请求</button>
+    <button onclick="testSlowRequest(3)">发送 3 秒延迟请求</button>
+    <button onclick="testFastRequest()">发送快速请求（< 500ms）</button>
+
+            <div id="log">
+                <div class="log-item"><strong>请求日志：</strong></div>
+            </div>
+
+            <script>
+                const logDiv = document.getElementById('log');
+
+                function log(message) {
+                    const item = document.createElement('div');
+                    item.className = 'log-item';
+                    item.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+                    logDiv.appendChild(item);
+                    logDiv.scrollTop = logDiv.scrollHeight;
+                }
+
+                async function testSlowRequest(seconds) {
+                    log(`开始发送 ${seconds} 秒延迟请求...`);
+                    const startTime = Date.now();
+
+                    try {
+                        const response = await fetch(`https://httpbin.org/delay/${seconds}`);
+                        const duration = Date.now() - startTime;
+                        log(`✅ 请求完成！耗时: ${duration}ms - 状态: ${response.status}`);
+                    } catch (error) {
+                        log(`❌ 请求失败: ${error.message}`);
+                    }
+                }
+
+                async function testFastRequest() {
+                    log(`开始发送快速请求...`);
+                    const startTime = Date.now();
+
+                    try {
+                        const response = await fetch('https://httpbin.org/get');
+                        const duration = Date.now() - startTime;
+                        log(`✅ 快速请求完成！耗时: ${duration}ms - 状态: ${response.status}`);
+                    } catch (error) {
+                        log(`❌ 请求失败: ${error.message}`);
+                    }
+                }
+
+                log('测试页面已加载，请打开 DevTools 查看【慢请求分析】面板');
+            </script>
+</body>
+
+</html>

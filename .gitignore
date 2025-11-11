@@ -1,0 +1,17 @@
+# Ignore build artifacts & dependencies
+panel-app/node_modules/
+panel-app/dist/
+
+# Common editor / OS cruft
+.DS_Store
+*.log
+
+# Optional root-level build dirs if later added
+dist/
+build/
+
+# Packaged extension archives
+*.zip
+
+# Prevent including vite cache (if enabled later)
+.vite/

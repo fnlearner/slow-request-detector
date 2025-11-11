@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <title>慢请求分析面板</title>
+  <style>
+    /* Legacy styles retained for potential class reuse; React currently uses inline styles */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+      margin: 8px;
+      background: #f5f6f8;
+    }
+
+    .request-item {
+      padding: 10px 15px;
+      margin: 8px 12px;
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .request-item .duration {
+      color: #dc3545;
+      font-weight: 600;
+    }
+
+    details.request-details {
+      background: #f7f9fc;
+      padding: 6px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      border: 1px solid #e1e5ea;
+    }
+
+    pre.param-json {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 8px;
+      border-radius: 4px;
+      overflow: auto;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <link rel="stylesheet" href="./panel-app/dist/assets/main-DQ2uPh9Y.css" />
+  <script type="module" src="./panel-app/dist/panel.bundle.js"></script>
+</body>
+
+</html>

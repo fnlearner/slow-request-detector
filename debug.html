@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>插件调试信息</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        h2 {
+            color: #0056b3;
+            border-bottom: 2px solid #0056b3;
+            padding-bottom: 10px;
+        }
+
+        .instruction {
+            background-color: #e7f3ff;
+            padding: 15px;
+            border-left: 4px solid #0056b3;
+            margin: 15px 0;
+        }
+
+        .warning {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        ol,
+        ul {
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔍 Slow Request Detector 调试指南</h1>
+
+    <div class="section">
+        <h2>步骤 1: 完全重新安装插件</h2>
+        <ol>
+            <li>打开 <code>chrome://extensions/</code></li>
+            <li>确保右上角的 <strong>"开发者模式"</strong> 已开启</li>
+            <li>找到 "Slow Request Detector" 插件</li>
+            <li>点击 <strong>"移除"</strong> 按钮完全卸载</li>
+            <li>点击 <strong>"加载已解压的扩展程序"</strong></li>
+            <li>选择文件夹: <code>/Users/zhuang/Desktop/slow-request-detector</code></li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2>步骤 2: 验证插件文件</h2>
+        <div class="instruction">
+            <strong>请确认以下文件都存在：</strong>
+            <ul>
+                <li>✅ manifest.json</li>
+                <li>✅ devtools.html</li>
+                <li>✅ devtools.js</li>
+                <li>✅ panel.html</li>
+                <li>✅ panel.js</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>步骤 3: 打开测试页面并检查</h2>
+        <ol>
+            <li>在新标签页打开这个测试页面</li>
+            <li>按 <code>F12</code> 打开 DevTools</li>
+            <li><strong>检查 DevTools 顶部标签栏</strong>，应该看到：
+                <ul>
+                    <li>Elements</li>
+                    <li>Console</li>
+                    <li>Sources</li>
+                    <li>Network</li>
+                    <li><strong>慢请求分析</strong> ⬅️ 这是我们的面板</li>
+                    <li>Performance</li>
+                    <li>Memory</li>
+                    <li>...</li>
+                </ul>
+            </li>
+        </ol>
+
+        <div class="warning">
+            <strong>⚠️ 如果看不到【慢请求分析】标签：</strong>
+            <ul>
+                <li>检查 DevTools 标签栏右侧是否有 <code>&gt;&gt;</code> 按钮（更多标签）</li>
+                <li>点击它，看是否在下拉菜单中</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>步骤 4: 检查控制台日志</h2>
+        <div class="instruction">
+            <strong>在 DevTools 的 Console 标签中，你应该看到：</strong>
+            <ul>
+                <li><code>[Slow Request Detector] 开始创建 DevTools 面板...</code></li>
+                <li><code>[Slow Request Detector] ✅ 自定义 DevTools 面板 '慢请求分析' 已创建。</code></li>
+                <li><code>[Slow Request Detector] DevTools 脚本已加载，开始监听网络请求...</code></li>
+                <li><code>[Slow Request Detector] Panel 脚本已加载。</code></li>
+            </ul>
+            <br>
+            <strong>如果看到任何错误信息，请记录下来！</strong>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>步骤 5: 测试慢请求检测</h2>
+        <ol>
+            <li>点击下方的按钮发送慢请求</li>
+            <li>打开 <strong>慢请求分析</strong> 标签</li>
+            <li>应该能看到慢请求出现在列表中</li>
+        </ol>
+
+        <div style="text-align: center; margin: 30px 0;">
+            <button onclick="testSlowRequest()"
+                style="padding: 15px 30px; font-size: 16px; background-color: #dc3545; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                🚀 发送 2 秒慢请求
+            </button>
+        </div>
+
+        <div id="status"
+            style="margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-radius: 5px; display: none;">
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>常见问题排查</h2>
+        <ul>
+            <li><strong>问题：看不到面板</strong>
+                <ul>
+                    <li>✅ 确认插件已成功安装（在 chrome://extensions/ 中可以看到）</li>
+                    <li>✅ 完全关闭并重新打开 DevTools（不要只是刷新页面）</li>
+                    <li>✅ 尝试重启 Chrome 浏览器</li>
+                </ul>
+            </li>
+            <li><strong>问题：面板显示但没有数据</strong>
+                <ul>
+                    <li>✅ 确认已经点击【慢请求分析】标签打开面板</li>
+                    <li>✅ 发送请求后，检查 Console 是否有日志输出</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        async function testSlowRequest() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.style.display = 'block';
+            statusDiv.style.backgroundColor = '#fff3cd';
+            statusDiv.innerHTML = '⏳ 正在发送 2 秒延迟请求...';
+
+            const startTime = Date.now();
+
+            try {
+                const response = await fetch('https://httpbin.org/delay/2');
+                const duration = Date.now() - startTime;
+
+                statusDiv.style.backgroundColor = '#d4edda';
+                statusDiv.innerHTML = `
+                    ✅ <strong>请求完成！</strong><br>
+                    耗时: ${duration}ms<br>
+                    状态: ${response.status}<br>
+                    <br>
+                    💡 现在请打开 DevTools 的【慢请求分析】标签查看结果！
+                `;
+            } catch (error) {
+                statusDiv.style.backgroundColor = '#f8d7da';
+                statusDiv.innerHTML = `❌ 请求失败: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+
+</html>

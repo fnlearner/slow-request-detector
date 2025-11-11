@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>慢请求概览侧边栏</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            padding: 8px;
+            font-size: 12px;
+        }
+
+        h2 {
+            font-size: 14px;
+            margin: 0 0 8px;
+        }
+
+        #list {
+            max-height: 300px;
+            overflow: auto;
+            border: 1px solid #ddd;
+            padding: 4px;
+        }
+
+        .item {
+            border-bottom: 1px solid #eee;
+            padding: 3px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>慢请求概览</h2>
+    <div id="list">等待慢请求...</div>
+    <script>
+        const list = document.getElementById('list');
+        window.addSidebarItem = function (data) {
+            if (list.textContent.includes('等待')) list.textContent = '';
+            const div = document.createElement('div');
+            div.className = 'item';
+            div.textContent = `${data.method} ${data.status} ${data.duration.toFixed(1)}ms`;
+            list.prepend(div);
+        };
+    </script>
+</body>
+
+</html>

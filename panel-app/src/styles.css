@@ -1,0 +1,136 @@
+/* Styles for Slow Request Detector React panel */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+    margin: 8px;
+    background: #f5f6f8;
+    color: #222;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+    background: #fff;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.control-group label {
+    font-size: 12px;
+    color: #555;
+}
+
+.control-group input {
+    padding: 4px 6px;
+    font-size: 12px;
+    width: 90px;
+}
+
+.control-group button {
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+}
+
+.control-group button:hover {
+    background: #0056b3;
+}
+
+#slowRequestsList {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+.no-slow-requests {
+    color: #6c757d;
+    font-style: italic;
+    padding: 10px 15px;
+}
+
+.request-item {
+    padding: 10px 15px;
+    margin: 8px 12px;
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.request-item span {
+    display: block;
+    line-height: 1.5;
+}
+
+.request-item .url {
+    color: #007bff;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.request-item .method {
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+.request-item .duration {
+    color: #dc3545;
+    font-weight: 600;
+    font-size: 1.05em;
+}
+
+.request-item .status {
+    color: #28a745;
+}
+
+.request-item .status.error {
+    color: #dc3545;
+}
+
+.curl-copy {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #6c757d;
+    cursor: pointer;
+    user-select: none;
+}
+
+.curl-copy:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+.request-details {
+    margin-top: 6px;
+    background: #f7f9fc;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    border: 1px solid #e1e5ea;
+}
+
+.request-details summary {
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.param-json {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 8px;
+    border-radius: 4px;
+    overflow: auto;
+    font-size: 12px;
+}
