@@ -6,7 +6,8 @@
   "description": "__MSG_extensionDescription__",
   "devtools_page": "devtools.html",
   "permissions": [
-    "activeTab"
+    "activeTab",
+    "clipboardWrite"
   ],
   "host_permissions": [
     "<all_urls>"
