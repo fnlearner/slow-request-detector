@@ -48,9 +48,23 @@ export const App: React.FC = () => {
 
   const handleClear = useCallback(()=>{ setRequests([]); }, []);
 
+  // Trigger synthetic slow requests inside inspected window for rapid testing
+  const handleTestSlow = useCallback(()=>{
+    const code = `(() => {
+      const urls = [
+        'https://httpbin.org/delay/2',
+        'https://httpbin.org/delay/3',
+        'https://httpbin.org/delay/1'
+      ];
+      urls.forEach(u => fetch(u + '?_srd_test=' + Date.now()).catch(()=>{}));
+      return 'SRD test requests dispatched';
+    })();`;
+    try { chrome.devtools?.inspectedWindow?.eval(code, (res, err)=>{ if(err) console.warn('[SRD] Test injection error', err); }); } catch(e){ console.warn('[SRD] Test eval failed', e); }
+  }, []);
+
   return (
     <div style={{display:'flex', flexDirection:'column', gap:12}}>
-      <Controls settings={settings} onChange={handleSettingsChange} onClear={handleClear} />
+  <Controls settings={settings} onChange={handleSettingsChange} onClear={handleClear} onTestSlow={handleTestSlow} />
       <RequestList requests={requests.filter(r=>r.duration >= settings.threshold)} topN={settings.topN} />
     </div>
   );

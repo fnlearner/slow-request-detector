@@ -20,7 +20,7 @@ function log(msg){ try { console.log(msg); } catch(e){} }
 
 // Use a stable English title in DevTools; localized text rendered inside panel.html
 chrome.devtools.panels.create(
-  "slow-request-detector",
+  "Slow-Request-Detector",
   "",
   "panel.html",
   panel => {
