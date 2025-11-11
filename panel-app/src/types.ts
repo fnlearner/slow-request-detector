@@ -7,6 +7,10 @@ export interface SlowRequest {
   headers?: { name: string; value: string }[];
   postData?: { text?: string } | null;
   queryString?: { name: string; value: string }[];
+  responseContentType?: string;
+  responseBodyText?: string; // truncated or full text (if text-like)
+  responseBodyTruncated?: boolean;
+  responseSize?: number; // bytes if available
 }
 
 export interface Settings {

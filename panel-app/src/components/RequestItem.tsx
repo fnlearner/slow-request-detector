@@ -74,8 +74,17 @@ export const RequestItem: React.FC<Props> = memo(({ request }) => {
       <span style={{color:'#6c757d', fontSize:'11px'}}>时间: {request.timestamp}</span>
       <div className="curl-copy" onClick={copyCurl}>{copied? '已复制':'复制 CURL'}</div>
       <details className="request-details" open={open} onToggle={e=>setOpen((e.target as HTMLDetailsElement).open)}>
-        <summary>参数详情</summary>
-        <pre className="param-json" dangerouslySetInnerHTML={{__html: escapeHtml(JSON.stringify({ query: params.query, body: params.body }, null, 2))}} />
+        <summary>参数 / 响应详情</summary>
+        <pre className="param-json" dangerouslySetInnerHTML={{__html: escapeHtml(JSON.stringify({
+          query: params.query,
+          body: params.body,
+          response: {
+            contentType: request.responseContentType,
+            size: request.responseSize,
+            truncated: request.responseBodyTruncated,
+            text: request.responseBodyText
+          }
+        }, null, 2))}} />
       </details>
     </li>
   );
