@@ -6,11 +6,15 @@ interface Props {
   onChange(settings: Partial<Settings>): void;
   onClear(): void;
   onTestSlow?(): void;
+  testLoading?: boolean;
 }
 
-export const Controls: React.FC<Props> = ({ settings, onChange, onClear, onTestSlow }) => {
+export const Controls: React.FC<Props> = ({ settings, onChange, onClear, onTestSlow, testLoading }) => {
   const [threshold, setThreshold] = useState(settings.threshold);
   const [topN, setTopN] = useState(settings.topN);
+  const [search, setSearch] = useState(settings.search || '');
+  const [statusGroup, setStatusGroup] = useState(settings.statusGroup || 'all');
+  // testing state now controlled by parent (App) to end when _srd_test requests arrive
   const [reloadStatus, setReloadStatus] = useState<any>(() => (window as any).__SRD_RELOAD_STATUS);
 
   useEffect(() => {
@@ -30,6 +34,8 @@ export const Controls: React.FC<Props> = ({ settings, onChange, onClear, onTestS
 
   useEffect(()=>{ setThreshold(settings.threshold); }, [settings.threshold]);
   useEffect(()=>{ setTopN(settings.topN); }, [settings.topN]);
+  useEffect(()=>{ setSearch(settings.search || ''); }, [settings.search]);
+  useEffect(()=>{ setStatusGroup(settings.statusGroup || 'all'); }, [settings.statusGroup]);
 
   return (
     <div className="controls">
@@ -48,8 +54,27 @@ export const Controls: React.FC<Props> = ({ settings, onChange, onClear, onTestS
         <button onClick={()=>onChange({ topN })}>应用TOP N</button>
       </div>
       <div className="control-group">
+        <label>搜索URL</label>
+        <input
+          type="text"
+          value={search}
+          placeholder="包含关键词"
+          onChange={e=>{ const v = e.target.value; setSearch(v); onChange({ search: v }); }}
+        />
+      </div>
+      <div className="control-group" style={{display:'flex',gap:4,flexWrap:'wrap'}}>
+        <label style={{minWidth:60}}>状态过滤</label>
+        {(['all','2xx','3xx','4xx','5xx'] as const).map(g => (
+          <button
+            key={g}
+            style={{background: statusGroup===g? '#2563eb':'#e2e8f0', color: statusGroup===g?'#fff':'#334155', padding:'4px 8px', borderRadius:4, border:'1px solid #cbd5e1'}}
+            onClick={()=>{ setStatusGroup(g); onChange({ statusGroup: g }); }}
+          >{g}</button>
+        ))}
+      </div>
+      <div className="control-group">
         <button onClick={onClear}>清空列表</button>
-        {onTestSlow && <button onClick={onTestSlow}>测试慢请求</button>}
+        {onTestSlow && <button onClick={() => { onTestSlow(); }} disabled={!!testLoading}>{testLoading? '触发中...' : '测试慢请求'}</button>}
       </div>
     </div>
   );
